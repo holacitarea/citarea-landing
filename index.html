@@ -14,49 +14,59 @@ main{max-width:560px;margin:0 auto;padding:28px 22px 0;text-align:center}
 .logo{font-size:30px;font-weight:800;letter-spacing:-1px}
 h1{margin-top:34px;font-size:clamp(52px,14vw,84px);line-height:.98;letter-spacing:-2.5px;font-weight:800}
 .sub{margin-top:18px;font-size:clamp(18px,5vw,22px);line-height:1.35;font-weight:600}
-.card{margin:36px auto 0;max-width:400px;border:3px solid #000;border-radius:28px;padding:26px 22px 20px;animation:sube .7s cubic-bezier(.2,.9,.3,1) both}
+.card{margin:36px auto 0;max-width:420px;border:3px solid #000;border-radius:28px;padding:24px 20px 18px;animation:sube .7s cubic-bezier(.2,.9,.3,1) both}
 @keyframes sube{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
-.stage{position:relative;height:300px}
+.stage{position:relative;height:392px}
 .scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden}
 .scene.active{opacity:1;visibility:visible}
-.q{font-size:clamp(32px,9vw,40px);font-weight:800;letter-spacing:-1px;line-height:1.05}
-.opts{display:flex;gap:12px;margin-top:26px;position:relative}
-.opts button{flex:1;padding:16px 0;border:3px solid #000;border-radius:999px;background:#fff;color:#000;font:inherit;font-size:22px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,opacity .15s,transform .1s}
+.ctx{font-size:clamp(25px,7vw,31px);font-weight:800;letter-spacing:-.8px;line-height:1.08}
+.ctx small{display:block;font-size:14px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:8px}
+.q{margin-top:16px;font-size:clamp(21px,6vw,25px);font-weight:800;line-height:1.15}
+.hint{margin-top:18px;font-size:16px;font-weight:700}
+.opts{display:flex;gap:12px;margin-top:20px;position:relative}
+.opts button{flex:1;padding:16px 6px;border:3px solid #000;border-radius:20px;background:#fff;color:#000;font:inherit;font-size:19px;font-weight:800;line-height:1.15;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,opacity .15s,transform .1s}
+.opts button small{display:block;margin-top:5px;font-size:14px;font-weight:700}
 .opts button:active{transform:scale(.96)}
 .opts button:focus-visible,.again:focus-visible{outline:3px solid #000;outline-offset:3px}
 .opts button.chosen{background:#000;color:#fff;transform:scale(.96)}
 .opts button.dim{opacity:.3}
 .opts button:disabled{cursor:default}
-.hint{margin-top:22px;font-size:17px;font-weight:700}
+.nails{display:flex;gap:5px;justify-content:center;align-items:flex-end;height:52px;margin-bottom:12px}
+.nails i{display:block;width:17px;border:3px solid #000;border-radius:9px 9px 5px 5px;background:#fff}
+.nails i:nth-child(1){height:34px}.nails i:nth-child(2){height:46px}.nails i:nth-child(3){height:52px}.nails i:nth-child(4){height:44px}.nails i:nth-child(5){height:32px}
+.nails.fill i{background:#000}
+.nails.dots-n i{position:relative}
+.nails.dots-n i::after{content:"";position:absolute;left:50%;top:8px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#000}
+button.chosen .nails i{border-color:#fff;background:#000}
+button.chosen .nails.fill i{background:#fff}
+button.chosen .nails.dots-n i::after{background:#fff}
 .finger{position:absolute;left:19%;bottom:-14px;width:34px;height:34px;border-radius:50%;background:#000;border:5px solid #fff;box-shadow:0 0 0 3px #000;z-index:2;pointer-events:none;animation:insinua 1.6s ease-in-out infinite}
 @keyframes insinua{0%,100%{transform:translateY(8px) scale(1)}50%{transform:translateY(0) scale(.82)}}
-.finger.press{animation:none;transform:scale(.62)}
-.finger.gone{opacity:0}
-.big{font-size:clamp(34px,9.5vw,42px);font-weight:800;letter-spacing:-1.2px;line-height:1.02}
-.plus{display:flex;gap:12px;margin-top:24px}
-.plus span{flex:1;background:#000;color:#fff;border-radius:18px;padding:16px 0;font-size:clamp(24px,7vw,30px);font-weight:800;opacity:0}
-.plus span.small{font-size:clamp(17px,5vw,20px);padding:20px 0}
-.s2.active .p1{animation:pop .45s .15s cubic-bezier(.2,1.4,.4,1) both}
-.s2.active .p2{animation:pop .45s .45s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
-.res{margin-top:20px;font-size:18px;font-weight:700;line-height:1.35}
+.sum{margin-top:20px;text-align:left}
+.sum .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border:3px solid #000;border-radius:14px;font-size:16px;font-weight:800;margin-top:10px;opacity:0}
+.sum .row b{white-space:nowrap}
+.sum .row.total{background:#000;color:#fff;font-size:18px}
+.s4.active .row{animation:pop .45s cubic-bezier(.2,1.4,.4,1) both}
+.s4.active .r1{animation-delay:.1s}.s4.active .r2{animation-delay:.45s}.s4.active .r3{animation-delay:.8s}.s4.active .r4{animation-delay:1.15s}
+@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
 .slot{display:flex;align-items:center;gap:12px;margin-top:14px;text-align:left}
 .slot b{font-size:17px;min-width:52px}
-.slot i{display:block;height:40px;border:3px solid #000;border-radius:12px;font-style:normal;font-weight:800;font-size:15px;line-height:34px;padding:0 12px;white-space:nowrap;overflow:hidden;transform:scaleX(0);transform-origin:left}
-.slot .larga{flex:1;background:#000;color:#fff}
-.slot .corta{flex:.72}
-.s3.active .larga{animation:crece .5s .1s cubic-bezier(.2,.9,.3,1) both}
-.s3.active .corta{animation:crece .5s .55s cubic-bezier(.2,.9,.3,1) both}
+.slot i{display:block;height:42px;border:3px solid #000;border-radius:12px;font-style:normal;font-weight:800;font-size:15px;line-height:36px;padding:0 12px;white-space:nowrap;overflow:hidden;transform:scaleX(0);transform-origin:left}
+.slot .larga{background:#000;color:#fff}
+.s5.active .larga{animation:crece .55s .1s cubic-bezier(.2,.9,.3,1) both}
+.s5.active .corta{animation:crece .55s .65s cubic-bezier(.2,.9,.3,1) both}
 @keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.check{margin-top:18px;font-size:20px;font-weight:800;opacity:0}
-.s3.active .check{animation:pop .45s 1s cubic-bezier(.2,1.4,.4,1) both}
-.again{margin:18px auto 0;padding:12px 30px;border:3px solid #000;border-radius:999px;background:#fff;color:#000;font:inherit;font-size:17px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;visibility:hidden;transition:opacity .25s}
+.check{margin-top:18px;font-size:19px;font-weight:800;opacity:0}
+.s5.active .check{animation:pop .45s 1.15s cubic-bezier(.2,1.4,.4,1) both}
+.cierre{margin-top:14px;font-size:clamp(20px,5.6vw,24px);font-weight:800;letter-spacing:-.5px;line-height:1.2;opacity:0}
+.s5.active .cierre{animation:pop .45s 1.55s cubic-bezier(.2,1.4,.4,1) both}
+.again{margin:16px auto 0;padding:12px 30px;border:3px solid #000;border-radius:999px;background:#fff;color:#000;font:inherit;font-size:17px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;visibility:hidden;transition:opacity .25s}
 .again.show{opacity:1;visibility:visible}
 .again:active{transform:scale(.96)}
-.dots{display:flex;gap:8px;justify-content:center;margin-top:6px}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:8px}
 .dots i{width:9px;height:9px;border-radius:50%;border:2px solid #000;background:#fff}
 .dots i.on{background:#000}
-.cta{display:flex;flex-direction:column;gap:12px;margin:36px auto 44px;max-width:400px}
+.cta{display:flex;flex-direction:column;gap:12px;margin:36px auto 44px;max-width:420px}
 .btn{display:block;padding:19px 0;border:3px solid #000;border-radius:999px;font-size:20px;font-weight:800;text-decoration:none;color:#000}
 .btn.primary{background:#000;color:#fff}
 .btn:active{transform:scale(.98)}
@@ -68,7 +78,7 @@ footer a{color:#000}
 @media(min-width:640px){.cta{flex-direction:row}.btn{flex:1}}
 @media(prefers-reduced-motion:reduce){
 .card,.finger{animation:none}
-.s2.active .p1,.s2.active .p2,.s3.active .larga,.s3.active .corta,.s3.active .check{animation:none;opacity:1;transform:none}
+.s4.active .row,.s5.active .larga,.s5.active .corta,.s5.active .check,.s5.active .cierre{animation:none;opacity:1;transform:none}
 }
 </style>
 </head>
@@ -78,31 +88,73 @@ footer a{color:#000}
   <h1>Tu agenda se llena sola.</h1>
   <p class="sub">Tu web. Tus reservas. Sin comisiones.</p>
 
-  <div class="card" aria-label="Ejemplo interactivo: pulsa Sí o No y mira cómo la agenda se ajusta sola">
+  <div class="card" aria-label="Ejemplo interactivo: reserva como tu clienta y mira cómo tu agenda se ajusta sola">
     <div class="stage" aria-live="polite">
+
       <div class="scene s1 active">
-        <div class="q">¿Ya llevas uñas?</div>
+        <div class="ctx"><small>Paso 1</small>Tu clienta reserva sola</div>
+        <p class="q">Elige servicio, con foto</p>
         <div class="opts">
-          <button type="button" class="si" id="btn-si">Sí</button>
-          <button type="button" class="no" id="btn-no">No</button>
-          <i class="finger" id="finger"></i>
+          <button type="button" id="btn-acrilicas">
+            <span class="nails fill"><i></i><i></i><i></i><i></i><i></i></span>
+            Acrílicas<small>40&nbsp;€ · 60&nbsp;min</small>
+          </button>
+          <button type="button" id="btn-semi">
+            <span class="nails"><i></i><i></i><i></i><i></i><i></i></span>
+            Semipermanente<small>25&nbsp;€ · 45&nbsp;min</small>
+          </button>
+          <i class="finger"></i>
         </div>
-        <p class="hint">Pruébalo: pulsa Sí</p>
+        <p class="hint">Pruébalo: pulsa un servicio</p>
       </div>
+
       <div class="scene s2">
-        <div class="big" id="s2-title">Retirada sumada</div>
-        <div class="plus"><span class="p1" id="s2-p1">+5&nbsp;€</span><span class="p2" id="s2-p2">+15&nbsp;min</span></div>
-        <p class="res" id="s2-res">Precio y tiempo, solos.</p>
+        <div class="ctx"><small>Paso 2</small>Le preguntamos lo que tú le preguntarías</div>
+        <p class="q">¿Ya llevas uñas?</p>
+        <div class="opts">
+          <button type="button" id="btn-si">Sí<small>hay que retirarlas</small></button>
+          <button type="button" id="btn-no">No<small>uña natural</small></button>
+        </div>
+        <p class="hint">Sin saberlo, no sabes cuánto tardas</p>
       </div>
+
       <div class="scene s3">
-        <div class="big">Agenda encaja</div>
-        <div class="slot"><b>10:00</b><i class="larga" id="slot1">Retirada + uñas</i></div>
-        <div class="slot"><b id="slot2-time">11:15</b><i class="corta">Siguiente</i></div>
-        <p class="check">✓ Sin solapes</p>
+        <div class="ctx"><small>Paso 2</small>Le preguntamos lo que tú le preguntarías</div>
+        <p class="q">¿Qué diseño quieres?</p>
+        <div class="opts">
+          <button type="button" id="btn-liso">
+            <span class="nails"><i></i><i></i><i></i><i></i><i></i></span>
+            Liso<small>sin extra</small>
+          </button>
+          <button type="button" id="btn-diseno">
+            <span class="nails dots-n"><i></i><i></i><i></i><i></i><i></i></span>
+            Con diseño<small>+10&nbsp;€ · +20&nbsp;min</small>
+          </button>
+        </div>
+        <p class="hint">El diseño también lleva su tiempo</p>
+      </div>
+
+      <div class="scene s4">
+        <div class="ctx"><small>Paso 3</small>Tu agenda se ajusta sola</div>
+        <div class="sum">
+          <div class="row r1"><span id="sum-servicio">Acrílicas</span><b id="sum-base">40&nbsp;€ · 60&nbsp;min</b></div>
+          <div class="row r2" id="row-retirada"><span>Retirada</span><b>+5&nbsp;€ · +15&nbsp;min</b></div>
+          <div class="row r3" id="row-diseno"><span>Diseño</span><b>+10&nbsp;€ · +20&nbsp;min</b></div>
+          <div class="row r4 total"><span>Total</span><b id="sum-total">55&nbsp;€ · 95&nbsp;min</b></div>
+        </div>
+      </div>
+
+      <div class="scene s5">
+        <div class="ctx"><small>Paso 3</small>La siguiente cita encaja</div>
+        <div class="slot"><b>10:00</b><i class="larga" id="slot1">Retirada + acrílicas + diseño</i></div>
+        <div class="slot"><b id="slot2-time">11:35</b><i class="corta" id="slot2">Siguiente clienta</i></div>
+        <p class="check">✓ Sin solapes. Sin huecos muertos.</p>
+        <p class="cierre">Tú solo haces uñas.<br>Citarea organiza el tiempo.</p>
         <button type="button" class="again" id="btn-again">Otra vez</button>
       </div>
+
     </div>
-    <div class="dots"><i class="on"></i><i></i><i></i></div>
+    <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
   </div>
 
   <div class="cta">
@@ -123,56 +175,87 @@ footer a{color:#000}
 (function(){
   var scenes=document.querySelectorAll('.scene');
   var dots=document.querySelectorAll('.dots i');
-  var btnSi=document.getElementById('btn-si');
-  var btnNo=document.getElementById('btn-no');
-  var btnAgain=document.getElementById('btn-again');
-  var finger=document.getElementById('finger');
   var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var timers=[];
+  var sel={servicio:null,precio:0,min:0,retirada:false,diseno:false};
 
+  function $(id){return document.getElementById(id);}
   function show(n){
     scenes.forEach(function(s,i){s.classList.toggle('active',i===n);});
     dots.forEach(function(d,i){d.classList.toggle('on',i===n);});
   }
   function later(fn,ms){timers.push(setTimeout(fn,reduced?Math.min(ms,60):ms));}
 
-  function play(conRetirada){
-    btnSi.disabled=true;
-    btnNo.disabled=true;
-    (conRetirada?btnSi:btnNo).classList.add('chosen');
-    (conRetirada?btnNo:btnSi).classList.add('dim');
-    finger.classList.add('press');
-
-    document.getElementById('s2-title').textContent=conRetirada?'Retirada sumada':'Sin retirada';
-    var p1=document.getElementById('s2-p1'),p2=document.getElementById('s2-p2');
-    p1.innerHTML=conRetirada?'+5&nbsp;€':'Precio normal';
-    p2.innerHTML=conRetirada?'+15&nbsp;min':'Tiempo normal';
-    p1.classList.toggle('small',!conRetirada);
-    p2.classList.toggle('small',!conRetirada);
-    document.getElementById('s2-res').textContent=conRetirada?'Precio y tiempo, solos.':'Nada que sumar.';
-    document.getElementById('slot1').textContent=conRetirada?'Retirada + uñas':'Uñas';
-    document.getElementById('slot2-time').textContent=conRetirada?'11:15':'11:00';
-
-    later(function(){finger.classList.add('gone');show(1);},750);
-    later(function(){show(2);},3750);
-    later(function(){btnAgain.classList.add('show');},reduced?3850:6350);
+  function pick(btn,other,next){
+    btn.disabled=true;other.disabled=true;
+    btn.classList.add('chosen');other.classList.add('dim');
+    later(function(){show(next);},700);
   }
 
-  function reset(){
-    timers.forEach(clearTimeout);
-    timers=[];
-    btnSi.disabled=false;
-    btnNo.disabled=false;
-    btnSi.classList.remove('chosen','dim');
-    btnNo.classList.remove('chosen','dim');
-    finger.classList.remove('press','gone');
-    btnAgain.classList.remove('show');
+  function resumen(){
+    var precio=sel.precio+(sel.retirada?5:0)+(sel.diseno?10:0);
+    var min=sel.min+(sel.retirada?15:0)+(sel.diseno?20:0);
+    $('sum-servicio').textContent=sel.servicio;
+    $('sum-base').innerHTML=sel.precio+'&nbsp;€ · '+sel.min+'&nbsp;min';
+    $('row-retirada').style.display=sel.retirada?'flex':'none';
+    $('row-diseno').style.display=sel.diseno?'flex':'none';
+    $('sum-total').innerHTML=precio+'&nbsp;€ · '+min+'&nbsp;min';
+
+    var partes=[];
+    if(sel.retirada)partes.push('Retirada');
+    partes.push(sel.servicio.toLowerCase());
+    if(sel.diseno)partes.push('diseño');
+    var slot1=$('slot1');
+    slot1.textContent=partes.join(' + ');
+    slot1.style.flex=min+' 1 0';
+    $('slot2').style.flex='60 1 0';
+    var fin=10*60+min;
+    var hh=Math.floor(fin/60),mm=fin%60;
+    $('slot2-time').textContent=hh+':'+(mm<10?'0':'')+mm;
+
+    show(3);
+    later(function(){show(4);},3200);
+    later(function(){$('btn-again').classList.add('show');},reduced?3300:5800);
+  }
+
+  $('btn-acrilicas').addEventListener('click',function(){
+    sel.servicio='Acrílicas';sel.precio=40;sel.min=60;
+    pick(this,$('btn-semi'),1);
+  });
+  $('btn-semi').addEventListener('click',function(){
+    sel.servicio='Semipermanente';sel.precio=25;sel.min=45;
+    pick(this,$('btn-acrilicas'),1);
+  });
+  $('btn-si').addEventListener('click',function(){
+    sel.retirada=true;
+    pick(this,$('btn-no'),2);
+  });
+  $('btn-no').addEventListener('click',function(){
+    sel.retirada=false;
+    pick(this,$('btn-si'),2);
+  });
+  $('btn-liso').addEventListener('click',function(){
+    sel.diseno=false;
+    this.disabled=true;$('btn-diseno').disabled=true;
+    this.classList.add('chosen');$('btn-diseno').classList.add('dim');
+    later(resumen,700);
+  });
+  $('btn-diseno').addEventListener('click',function(){
+    sel.diseno=true;
+    this.disabled=true;$('btn-liso').disabled=true;
+    this.classList.add('chosen');$('btn-liso').classList.add('dim');
+    later(resumen,700);
+  });
+
+  $('btn-again').addEventListener('click',function(){
+    timers.forEach(clearTimeout);timers=[];
+    sel={servicio:null,precio:0,min:0,retirada:false,diseno:false};
+    ['btn-acrilicas','btn-semi','btn-si','btn-no','btn-liso','btn-diseno'].forEach(function(id){
+      var b=$(id);b.disabled=false;b.classList.remove('chosen','dim');
+    });
+    $('btn-again').classList.remove('show');
     show(0);
-  }
-
-  btnSi.addEventListener('click',function(){play(true);});
-  btnNo.addEventListener('click',function(){play(false);});
-  btnAgain.addEventListener('click',reset);
+  });
 })();
 </script>
 </body>
