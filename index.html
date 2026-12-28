@@ -21,7 +21,7 @@ h1{margin-top:34px;font-size:clamp(52px,14vw,84px);line-height:.98;letter-spacin
 .sub{margin-top:18px;font-size:clamp(18px,5vw,22px);line-height:1.35;font-weight:600}
 .card{margin:16px auto 0;max-width:420px;border:3px solid #000;border-radius:28px;padding:24px 20px 18px;animation:sube .7s cubic-bezier(.2,.9,.3,1) both}
 @keyframes sube{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
-.stage{position:relative;height:372px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage{position:relative;height:430px;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .stage:active{cursor:grabbing}
 .scene.from-right{animation:entraD .32s cubic-bezier(.2,.9,.3,1) both}
 .scene.from-left{animation:entraI .32s cubic-bezier(.2,.9,.3,1) both}
@@ -35,7 +35,7 @@ h1{margin-top:34px;font-size:clamp(52px,14vw,84px);line-height:.98;letter-spacin
 .hint{margin-top:22px;font-size:16px;font-weight:700;line-height:1.35}
 .hint-fuerte{display:inline-block;margin:20px auto 0;padding:10px 18px;background:#000;color:#fff;border-radius:999px;font-size:17px;font-weight:800;animation:late 1.6s ease-in-out infinite}
 @keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-.opts{display:grid;grid-auto-rows:1fr;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:20px;position:relative}
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:20px;position:relative}
 .opts button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;min-width:0;height:100%;padding:10px 10px 14px;border:3px solid #000;border-radius:20px;background:#fff;color:#000;font:inherit;font-size:clamp(15px,4.8vw,19px);font-weight:800;line-height:1.15;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,opacity .15s,transform .1s}
 .opts button small{display:block;margin-top:5px;font-size:14px;font-weight:700}
 .opts button .nombre{display:flex;align-items:center;justify-content:center;min-height:2.3em;text-align:center}
