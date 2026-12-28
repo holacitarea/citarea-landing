@@ -27,11 +27,11 @@ h1{margin-top:34px;font-size:clamp(52px,14vw,84px);line-height:.98;letter-spacin
 .scene.from-left{animation:entraI .32s cubic-bezier(.2,.9,.3,1) both}
 @keyframes entraD{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}
 @keyframes entraI{from{opacity:0;transform:translateX(-56px)}to{opacity:1;transform:none}}
-.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:6px 0;opacity:0;visibility:hidden}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-start;padding:18px 0 6px;opacity:0;visibility:hidden}
 .scene.active{opacity:1;visibility:visible}
-.ctx{font-size:clamp(25px,7vw,31px);font-weight:800;letter-spacing:-.8px;line-height:1.08}
+.ctx{min-height:92px;display:flex;flex-direction:column;justify-content:flex-start;font-size:clamp(25px,7vw,31px);font-weight:800;letter-spacing:-.8px;line-height:1.08}
 .ctx small{display:block;font-size:14px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:8px}
-.q{margin-top:16px;font-size:clamp(21px,6vw,25px);font-weight:800;line-height:1.15}
+.q{min-height:34px;margin-top:10px;font-size:clamp(21px,6vw,25px);font-weight:800;line-height:1.15}
 .hint{margin-top:22px;font-size:16px;font-weight:700;line-height:1.35}
 .hint-fuerte{display:inline-block;margin:20px auto 0;padding:10px 18px;background:#000;color:#fff;border-radius:999px;font-size:17px;font-weight:800;animation:late 1.6s ease-in-out infinite}
 @keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
