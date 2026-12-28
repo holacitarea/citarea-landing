@@ -33,6 +33,8 @@ h1{margin-top:34px;font-size:clamp(52px,14vw,84px);line-height:.98;letter-spacin
 .ctx small{display:block;font-size:14px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:8px}
 .q{margin-top:16px;font-size:clamp(21px,6vw,25px);font-weight:800;line-height:1.15}
 .hint{margin-top:18px;font-size:16px;font-weight:700}
+.hint-fuerte{display:inline-block;margin:20px auto 0;padding:10px 18px;background:#000;color:#fff;border-radius:999px;font-size:17px;font-weight:800;animation:late 1.6s ease-in-out infinite}
+@keyframes late{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:20px;position:relative}
 .opts button{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;width:100%;min-width:0;height:100%;padding:10px 10px 14px;border:3px solid #000;border-radius:20px;background:#fff;color:#000;font:inherit;font-size:clamp(15px,4.8vw,19px);font-weight:800;line-height:1.15;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s,opacity .15s,transform .1s}
 .opts button small{display:block;margin-top:5px;font-size:14px;font-weight:700}
@@ -125,7 +127,7 @@ footer a{color:#000}
 @media(min-width:640px){.cta{flex-direction:row}.btn{flex:1}}
 @media(prefers-reduced-motion:reduce){
 .card{animation:none}
-.guia-avatar,.guia-bocadillo,.finger,.finger2,.s1.active #btn-acrilicas,.s1.active #btn-semi,.s2.active #btn-si,.s2.active #btn-no{animation:none}
+.hint-fuerte,.guia-avatar,.guia-bocadillo,.finger,.finger2,.s1.active #btn-acrilicas,.s1.active #btn-semi,.s2.active #btn-si,.s2.active #btn-no{animation:none}
 .s4.active .row,.s5.active .larga,.s5.active .corta,.s5.active .check,.s5.active .cierre{animation:none;opacity:1;transform:none}
 .cruzada-fila,.cruzada-capa{transition:none}
 }
@@ -155,7 +157,7 @@ footer a{color:#000}
           </button>
           <i class="finger"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M4 2 L20 18 L12.5 19.5 L16 30 L12 31.5 L8.5 21 L4 26 Z" fill="#000" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></i>
         </div>
-        <p class="hint">Aprieta aquí, pruébalo tú misma</p>
+        <p class="hint hint-fuerte">👆 Toca una opción y pruébalo</p>
       </div>
 
       <div class="scene s2">
