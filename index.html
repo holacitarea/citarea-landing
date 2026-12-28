@@ -53,6 +53,14 @@ button.chosen .nails.dots-n i::after{background:#fff}
 @keyframes insinua{0%{transform:translate(90px,60px);opacity:0}20%{transform:translate(0,0);opacity:1}36%{transform:translate(0,3px) scale(.92)}50%{transform:translate(0,0) scale(1)}64%{transform:translate(0,3px) scale(.92)}78%{transform:translate(0,0);opacity:1}100%{transform:translate(90px,60px);opacity:0}}
 .s1.active #btn-acrilicas{animation:aprieta 2.8s ease-in-out infinite}
 @keyframes aprieta{0%,30%,56%,84%,100%{transform:scale(1)}36%,64%{transform:scale(.95)}}
+.finger2{position:absolute;left:23%;bottom:-6px;width:26px;height:38px;z-index:2;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.finger2 svg{display:block;width:100%;height:100%}
+.s2.active .finger2{animation:duda 4.2s ease-in-out infinite}
+@keyframes duda{0%{transform:translate(90px,60px);opacity:0}14%{transform:translate(0,0);opacity:1}28%{transform:translate(0,3px) scale(.92)}38%{transform:translate(0,0) scale(1)}52%{transform:translate(150px,0);opacity:1}66%{transform:translate(150px,3px) scale(.92)}76%{transform:translate(150px,0) scale(1);opacity:1}100%{transform:translate(240px,60px);opacity:0}}
+.s2.active #btn-si{animation:aprieta2 4.2s ease-in-out infinite}
+.s2.active #btn-no{animation:aprieta3 4.2s ease-in-out infinite}
+@keyframes aprieta2{0%,22%,44%,100%{transform:scale(1)}28%{transform:scale(.95)}}
+@keyframes aprieta3{0%,60%,82%,100%{transform:scale(1)}66%{transform:scale(.95)}}
 .sum{margin-top:20px;text-align:left}
 .sum .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border:3px solid #000;border-radius:14px;font-size:16px;font-weight:800;margin-top:10px;opacity:0}
 .sum .row b{white-space:nowrap}
@@ -111,7 +119,7 @@ footer a{color:#000}
 @media(min-width:640px){.cta{flex-direction:row}.btn{flex:1}}
 @media(prefers-reduced-motion:reduce){
 .card{animation:none}
-.finger,.s1.active #btn-acrilicas{animation:none}
+.finger,.finger2,.s1.active #btn-acrilicas,.s2.active #btn-si,.s2.active #btn-no{animation:none}
 .s4.active .row,.s5.active .larga,.s5.active .corta,.s5.active .check,.s5.active .cierre{animation:none;opacity:1;transform:none}
 .cruzada-fila,.cruzada-capa{transition:none}
 }
@@ -150,6 +158,7 @@ footer a{color:#000}
         <div class="opts">
           <button type="button" id="btn-si">Sí<small>hay que retirarlas</small><small>+5&nbsp;€ · +15&nbsp;min</small></button>
           <button type="button" id="btn-no">No<small>uña natural</small><small>sin extra</small></button>
+          <i class="finger2"><svg viewBox="0 0 24 36" aria-hidden="true"><path d="M4 2 L20 18 L12.5 19.5 L16 30 L12 31.5 L8.5 21 L4 26 Z" fill="#000" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></i>
         </div>
         <p class="hint">Saberlo antes suma la retirada al precio y al tiempo. Sin sorpresas que retrasen a la siguiente.</p>
       </div>
