@@ -65,20 +65,21 @@ button.chosen .nails.dots-n i::after{background:#fff}
 @keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .check{margin-top:18px;font-size:19px;font-weight:800;opacity:0}
 .s5.active .check{animation:pop .45s 1.15s cubic-bezier(.2,1.4,.4,1) both}
-.cruzada{margin:22px auto 0;max-width:420px;border:3px dashed #bbb;border-radius:20px;padding:16px 18px 18px;text-align:left}
+.cruzada{position:relative;overflow:hidden;margin:22px auto 0;max-width:420px;border:3px dashed #bbb;border-radius:20px;padding:16px 18px 18px;text-align:left}
 .cruzada-tit{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#999}
 .cruzada-sub{margin-top:8px;font-size:16px;font-weight:700}
-.cruzada-fila{position:relative;display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 14px 10px 10px;border:2px solid #ddd;border-radius:14px;background:#fff}
+.cruzada-fila{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 14px 10px 10px;border:2px solid #ddd;border-radius:14px;background:#fff;transition:filter .7s ease,opacity .7s ease}
 .cruzada-fila img{width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none}
 .cruzada-info{flex:1;min-width:0}
 .cruzada-info b{display:block;font-size:16px;font-weight:800}
 .cruzada-info small{display:block;margin-top:3px;font-size:14px;font-weight:700;color:#777}
 .cruzada-precio{font-size:16px;font-weight:800;white-space:nowrap}
-.cruzada-fila::after{content:"";position:absolute;left:8px;right:8px;top:50%;height:5px;background:#000;transform:scaleX(0);transform-origin:left;transition:transform .8s cubic-bezier(.2,.9,.3,1)}
-.cruzada.tachada .cruzada-fila::after{transform:scaleX(1)}
-.cruzada.tachada .cruzada-fila:nth-of-type(2)::after{transition-delay:.9s}
-.cruzada-no{margin-top:18px;text-align:center;font-size:20px;font-weight:800;line-height:1.25;opacity:.2;transition:opacity .5s}
-.cruzada.tachada .cruzada-no{opacity:1;transition-delay:1.9s}
+.cruzada.borrosa .cruzada-fila,.cruzada.borrosa .cruzada-sub{filter:blur(7px);opacity:.45}
+.cruzada-capa{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center;opacity:0;pointer-events:none;transition:opacity .6s ease .25s}
+.cruzada-capa p{font-size:clamp(22px,6vw,27px);font-weight:800;letter-spacing:-.5px;line-height:1.2}
+.cruzada.borrosa .cruzada-capa{opacity:1}
+.cruzada-btn{display:block;margin:16px auto 0;padding:15px 34px;border:3px solid #000;border-radius:999px;background:#000;color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s}
+.cruzada-btn:active{transform:scale(.96)}
 .cierre{margin-top:14px;font-size:clamp(20px,5.6vw,24px);font-weight:800;letter-spacing:-.5px;line-height:1.2;opacity:0}
 .s5.active .cierre{animation:pop .45s 1.55s cubic-bezier(.2,1.4,.4,1) both}
 .again{margin:16px auto 0;padding:12px 30px;border:3px solid #000;border-radius:999px;background:#fff;color:#000;font:inherit;font-size:17px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;visibility:hidden;transition:opacity .25s}
@@ -105,7 +106,7 @@ footer a{color:#000}
 .card{animation:none}
 .finger{animation:none}
 .s4.active .row,.s5.active .larga,.s5.active .corta,.s5.active .check,.s5.active .cierre{animation:none;opacity:1;transform:none}
-.cruzada-fila::after,.cruzada-no{transition:none}
+.cruzada-fila,.cruzada-capa{transition:none}
 }
 </style>
 </head>
@@ -207,8 +208,9 @@ footer a{color:#000}
       <span class="cruzada-info"><b>La de al lado</b><small>★ 4,8 · a 350&nbsp;m</small></span>
       <b class="cruzada-precio">desde 25&nbsp;€</b>
     </div>
-    <p class="cruzada-no">Evita esa mierda.<br>En Citarea, sin competencia al lado.</p>
+    <div class="cruzada-capa" aria-hidden="true"><p>Con Citarea no tienes<br>competencia a tu lado.</p></div>
   </div>
+  <button type="button" class="cruzada-btn" id="btn-cruzada" aria-pressed="false">Evita esa mierda</button>
 
   <div class="cta">
     <a class="btn primary" href="mailto:hola@citarea.com?subject=Quiero%20una%20demo%20de%20Citarea">Pide tu demo</a>
@@ -343,13 +345,14 @@ footer a{color:#000}
   });
   nav();
   var cruzada=document.querySelector('.cruzada');
-  if(cruzada&&'IntersectionObserver' in window&&!reduced){
-    new IntersectionObserver(function(es,obs){
-      es.forEach(function(e){
-        if(e.isIntersecting){setTimeout(function(){cruzada.classList.add('tachada');},2200);obs.disconnect();}
-      });
-    },{threshold:.55}).observe(cruzada);
-  }else if(cruzada){cruzada.classList.add('tachada');}
+  var btnCruzada=$('btn-cruzada');
+  if(cruzada&&btnCruzada){
+    btnCruzada.addEventListener('click',function(){
+      var on=cruzada.classList.toggle('borrosa');
+      btnCruzada.setAttribute('aria-pressed',on?'true':'false');
+      btnCruzada.textContent=on?'Verlo otra vez':'Evita esa mierda';
+    });
+  }
 })();
 </script>
 </body>
