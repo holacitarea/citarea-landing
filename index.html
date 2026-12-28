@@ -65,6 +65,9 @@ button.chosen .nails.dots-n i::after{background:#fff}
 @keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .check{margin-top:18px;font-size:19px;font-weight:800;opacity:0}
 .s5.active .check{animation:pop .45s 1.15s cubic-bezier(.2,1.4,.4,1) both}
+.separador{display:flex;align-items:center;gap:14px;max-width:420px;margin:44px auto 0}
+.separador span{flex:1;height:3px;background:#000;border-radius:2px}
+.separador b{font-size:15px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap}
 .cruzada{position:relative;overflow:hidden;margin:22px auto 0;max-width:420px;border:3px dashed #bbb;border-radius:20px;padding:16px 18px 18px;text-align:left}
 .cruzada-tit{font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#999}
 .cruzada-sub{margin-top:8px;font-size:16px;font-weight:700}
@@ -194,6 +197,8 @@ footer a{color:#000}
       <button type="button" class="arrow" id="btn-next" aria-label="Siguiente" disabled>›</button>
     </div>
   </div>
+
+  <div class="separador" aria-hidden="true"><span></span><b>Y esto también importa</b><span></span></div>
 
   <div class="cruzada" aria-label="Ejemplo de lo que hacen otras plataformas: enseñan la competencia al lado de tu salón. En Citarea evitas eso.">
     <p class="cruzada-tit">Esto pasa en otras plataformas</p>
