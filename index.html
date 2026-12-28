@@ -48,8 +48,10 @@ button.chosen .nails i{border-color:#fff;background:#000}
 button.chosen .nails.fill i{background:#fff}
 button.chosen .nails.dots-n i::after{background:#fff}
 .opts img{width:min(104px,100%);aspect-ratio:2/1;height:auto;object-fit:cover;border-radius:10px;display:block;margin:0 auto 12px;pointer-events:none}
-.finger{position:absolute;left:19%;bottom:-14px;width:34px;height:34px;border-radius:50%;background:#000;border:5px solid #fff;box-shadow:0 0 0 3px #000;z-index:2;pointer-events:none;animation:insinua 1.6s ease-in-out infinite}
-@keyframes insinua{0%,100%{transform:translateY(8px) scale(1)}50%{transform:translateY(0) scale(.82)}}
+.finger{position:absolute;left:19%;bottom:-14px;width:34px;height:34px;border-radius:50%;background:#000;border:5px solid #fff;box-shadow:0 0 0 3px #000;z-index:2;pointer-events:none;animation:insinua 2.6s ease-in-out infinite}
+.finger::after{content:"";position:absolute;inset:-14px;border:3px solid #000;border-radius:50%;opacity:0;animation:onda 2.6s ease-out infinite}
+@keyframes insinua{0%{transform:translate(70px,46px) scale(1);opacity:0}18%{transform:translate(0,0) scale(1);opacity:1}34%{transform:translate(0,4px) scale(.78)}48%{transform:translate(0,0) scale(1)}62%{transform:translate(0,4px) scale(.78)}76%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(70px,46px) scale(1);opacity:0}}
+@keyframes onda{0%,30%{transform:scale(.5);opacity:0}38%{opacity:.7}58%,100%{transform:scale(1.35);opacity:0}}50%{transform:translateY(0) scale(.82)}}
 .sum{margin-top:20px;text-align:left}
 .sum .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;border:3px solid #000;border-radius:14px;font-size:16px;font-weight:800;margin-top:10px;opacity:0}
 .sum .row b{white-space:nowrap}
@@ -108,7 +110,7 @@ footer a{color:#000}
 @media(min-width:640px){.cta{flex-direction:row}.btn{flex:1}}
 @media(prefers-reduced-motion:reduce){
 .card{animation:none}
-.finger{animation:none}
+.finger,.finger::after{animation:none}
 .s4.active .row,.s5.active .larga,.s5.active .corta,.s5.active .check,.s5.active .cierre{animation:none;opacity:1;transform:none}
 .cruzada-fila,.cruzada-capa{transition:none}
 }
@@ -138,7 +140,7 @@ footer a{color:#000}
           </button>
           <i class="finger"></i>
         </div>
-        <p class="hint">Pruébalo: pulsa un servicio o desliza</p>
+        <p class="hint">Aprieta aquí, pruébalo tú misma</p>
       </div>
 
       <div class="scene s2">
