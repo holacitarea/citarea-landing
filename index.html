@@ -16,7 +16,7 @@ h1{margin-top:34px;font-size:clamp(52px,14vw,84px);line-height:.98;letter-spacin
 .sub{margin-top:18px;font-size:clamp(18px,5vw,22px);line-height:1.35;font-weight:600}
 .card{margin:36px auto 0;max-width:420px;border:3px solid #000;border-radius:28px;padding:24px 20px 18px;animation:sube .7s cubic-bezier(.2,.9,.3,1) both}
 @keyframes sube{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
-.stage{position:relative;height:372px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.stage{position:relative;height:452px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
 .stage:active{cursor:grabbing}
 .scene.from-right{animation:entraD .32s cubic-bezier(.2,.9,.3,1) both}
 .scene.from-left{animation:entraI .32s cubic-bezier(.2,.9,.3,1) both}
@@ -65,8 +65,16 @@ button.chosen .nails.dots-n i::after{background:#fff}
 @keyframes crece{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .check{margin-top:18px;font-size:19px;font-weight:800;opacity:0}
 .s5.active .check{animation:pop .45s 1.15s cubic-bezier(.2,1.4,.4,1) both}
+.rivales{display:flex;gap:8px;justify-content:center;margin-top:14px;opacity:0}
+.rivales span{position:relative;padding:7px 12px;border:2px solid #bbb;border-radius:999px;color:#999;font-size:14px;font-weight:700}
+.rivales span::after{content:"";position:absolute;left:6px;right:6px;top:50%;height:3px;background:#000;transform:scaleX(0);transform-origin:left}
+.s5.active .rivales{animation:pop .4s 1.55s cubic-bezier(.2,1.4,.4,1) both}
+.s5.active .rivales span::after{animation:tacha .35s 1.95s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tacha{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sincomp{margin-top:10px;font-size:18px;font-weight:800;opacity:0}
+.s5.active .sincomp{animation:pop .45s 2.3s cubic-bezier(.2,1.4,.4,1) both}
 .cierre{margin-top:14px;font-size:clamp(20px,5.6vw,24px);font-weight:800;letter-spacing:-.5px;line-height:1.2;opacity:0}
-.s5.active .cierre{animation:pop .45s 1.55s cubic-bezier(.2,1.4,.4,1) both}
+.s5.active .cierre{animation:pop .45s 2.75s cubic-bezier(.2,1.4,.4,1) both}
 .again{margin:16px auto 0;padding:12px 30px;border:3px solid #000;border-radius:999px;background:#fff;color:#000;font:inherit;font-size:17px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;visibility:hidden;transition:opacity .25s}
 .again.show{opacity:1;visibility:visible}
 .again:active{transform:scale(.96)}
@@ -90,7 +98,8 @@ footer a{color:#000}
 @media(prefers-reduced-motion:reduce){
 .card{animation:none}
 .finger{animation:none}
-.s4.active .row,.s5.active .larga,.s5.active .corta,.s5.active .check,.s5.active .cierre{animation:none;opacity:1;transform:none}
+.s4.active .row,.s5.active .larga,.s5.active .corta,.s5.active .check,.s5.active .rivales,.s5.active .sincomp,.s5.active .cierre{animation:none;opacity:1;transform:none}
+.s5.active .rivales span::after{animation:none;transform:scaleX(1)}
 }
 </style>
 </head>
@@ -98,7 +107,7 @@ footer a{color:#000}
 <main>
   <div class="logo">Citarea•</div>
   <h1>Tu agenda se llena sola.</h1>
-  <p class="sub">Tu web. Tus reservas. Sin comisiones.</p>
+  <p class="sub">Tu web. Tus clientas. Sin comisiones.</p>
 
   <div class="card" aria-label="Ejemplo interactivo: reserva como tu clienta y mira cómo tu agenda se ajusta sola">
     <div class="stage" aria-live="polite">
@@ -161,6 +170,8 @@ footer a{color:#000}
         <div class="slot"><b>10:00</b><i class="larga" id="slot1">Retirada + acrílicas + diseño</i></div>
         <div class="slot"><b id="slot2-time">11:35</b><i class="corta" id="slot2">Siguiente clienta</i></div>
         <p class="check">✓ Sin solapes. Sin huecos muertos.</p>
+        <div class="rivales" aria-hidden="true"><span>Otro salón cerca</span><span>La de al lado</span></div>
+        <p class="sincomp">Sin competencia al lado.</p>
         <p class="cierre">Tú solo haces uñas.<br>Citarea organiza el tiempo.</p>
         <button type="button" class="again" id="btn-again">Otra vez</button>
       </div>
@@ -234,7 +245,7 @@ footer a{color:#000}
     if(!reduced&&dir)scenes[n].classList.add(dir>0?'from-right':'from-left');
     if(n>=3)resumen();
     if(n===3)later(function(){show(4,1);},3200);
-    if(n===4)later(function(){$('btn-again').classList.add('show');},reduced?300:2600);
+    if(n===4)later(function(){$('btn-again').classList.add('show');},reduced?300:3800);
     nav();
   }
   function go(n){ if(canGo(n))show(n,n>cur?1:-1); }
